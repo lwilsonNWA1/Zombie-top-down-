@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Zombie Survival</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#26d07c">
+</head>
+<body>
+  <div class="appbar">
+    <div class="logo">ZS</div>
+    <div class="title">Zombie Survival</div>
+    <div style="margin-left:auto">
+      <button class="btn" id="installBtn" style="display:none">Install</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1 class="h1">Top-Down Survival</h1>
+        <div class="statbar">
+          <div class="stat">Score: <span id="score">0</span></div>
+          <div class="stat">Best: <span id="best">0</span></div>
+          <div class="stat">Lives: <span id="lives">1</span></div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="canvas-wrap">
+          <canvas id="game" width="720" height="480"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="box">
+              <h2 style="margin:0 0 8px;">Game Over</h2>
+              <p class="small">Final Score: <strong id="finalScore">0</strong></p>
+              <div class="controls">
+                <button class="btn" id="againBtn">Play Again</button>
+              </div>
+              <p class="small">Controls — Desktop: WASD + mouse click to shoot. Mobile: left stick moves, right stick aims (auto-fire).</p>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="playBtn">▶️ Play</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="module" src="main.js"></script>
+<script>
+// PWA install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault(); deferredPrompt=e;
+  const btn=document.getElementById('installBtn'); btn.style.display='inline-block';
+  btn.onclick=async()=>{ deferredPrompt.prompt(); deferredPrompt=null; btn.style.display='none'; };
+});
+if ('serviceWorker' in navigator){ window.addEventListener('load', ()=>navigator.serviceWorker.register('service-worker.js')); }
+</script>
+</body>
+</html>

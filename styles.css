@@ -1,0 +1,48 @@
+/* Zombie Survival - mobile-first canvas app */
+:root{
+  --bg:#111; --panel:#1a1a1a; --ink:#eee; --accent:#26d07c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background: radial-gradient(800px 600px at 50% -100px, #202020, transparent 70%), #111;
+  color:var(--ink);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+.appbar{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  border-bottom:2px solid #2a2a2a;background:#151515; position:sticky; top:0; z-index:10;
+}
+.logo{width:40px;height:40px;border-radius:10px;background:#26d07c;color:#111;font-weight:900;display:flex;align-items:center;justify-content:center}
+.container{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:#141414;border:2px solid #2a2a2a;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.35);overflow:hidden}
+.header{padding:12px 14px;border-bottom:2px solid #2a2a2a;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.h1{margin:0;font-size:1.3rem}
+.statbar{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#1b1b1b;border:1px solid #2a2a2a;border-radius:10px;padding:8px 10px;font-weight:800;color:#dcdcdc}
+.btn{cursor:pointer;border:2px solid #2a2a2a;background:#26d07c;color:#111;padding:8px 12px;border-radius:10px;font-weight:900}
+.content{padding:12px}
+.canvas-wrap{
+  position:relative;
+  width:100%;
+  max-width: 720px;
+  margin:0 auto;
+}
+canvas#game{
+  display:block;
+  width:100%;
+  /* Use dynamic viewport height to avoid iOS toolbar clipping */
+  height:min(75dvh, 640px);
+  background:#0f0f0f;
+  border:2px solid #2a2a2a;
+  border-radius:12px;
+  touch-action:none; /* prevent scroll/zoom on touch */
+}
+.overlay{
+  position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center;
+  background:rgba(0,0,0,.55);
+}
+.overlay.active{display:flex}
+.box{background:#151515;border:2px solid #2a2a2a;border-radius:12px;padding:16px;max-width:90%}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.small{opacity:.8;font-size:.9rem}
